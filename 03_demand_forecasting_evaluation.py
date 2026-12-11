@@ -24,17 +24,23 @@ from sklearn.preprocessing import OneHotEncoder
 
 def build_models() -> dict[str, object]:
     """Return the 3 forecasting models to compare."""
+    boosted_model = None
+    boosted_name = "Gradient Boosting (XGBoost fallback)"
+
     if importlib.util.find_spec("xgboost") is not None:
-        xgb_module = importlib.import_module("xgboost")
-        boosted_model = xgb_module.XGBRegressor(
-            n_estimators=120, max_depth=4, learning_rate=0.08, random_state=42
-        )
-        boosted_name = "XGBoost"
-    else:
+        try:
+            xgb_module = importlib.import_module("xgboost")
+            boosted_model = xgb_module.XGBRegressor(
+                n_estimators=120, max_depth=4, learning_rate=0.08, random_state=42
+            )
+            boosted_name = "XGBoost"
+        except Exception:
+            boosted_model = None
+
+    if boosted_model is None:
         boosted_model = GradientBoostingRegressor(
             n_estimators=120, max_depth=4, learning_rate=0.08, random_state=42
         )
-        boosted_name = "Gradient Boosting (XGBoost fallback)"
 
     return {
         "Linear Regression": LinearRegression(),
