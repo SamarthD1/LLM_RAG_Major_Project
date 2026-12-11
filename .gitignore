@@ -14,8 +14,9 @@ env/
 # Generated dataset & output CSVs (recreated by running main.py)
 data/
 
-# Viva preparation guide (personal study notes, do not commit)
+# Viva preparation guides (personal study notes, do not commit)
 WarehouseIQ_Viva_Preparation_Guide.pdf
+WarehouseIQ_Code_Viva_Guide.pdf
 
 # macOS & IDE files
 .DS_Store
