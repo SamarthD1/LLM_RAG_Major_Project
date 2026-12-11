@@ -1,7 +1,7 @@
 """
 Phase 5: LLM + RAG Inventory Assistant (Case Study 144)
 
-This script builds a complete Retrieval-Augmented Generation (RAG) assistant
+Retrieval-Augmented Generation (RAG) assistant
 on top of Phase 4's output (data/replenishment_recommendations.csv):
 1. Converts each product's inventory record into a searchable text document.
 2. Indexes those documents using TF-IDF vectors (Retrieval).

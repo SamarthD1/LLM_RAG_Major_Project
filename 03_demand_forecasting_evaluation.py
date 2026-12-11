@@ -1,7 +1,6 @@
 """
 Phase 3: Demand Forecasting & Model Evaluation (Tasks 144.3a & 144.3b)
 
-This script:
 1. Trains 3 regression models to predict product demand:
    - Linear Regression
    - Random Forest

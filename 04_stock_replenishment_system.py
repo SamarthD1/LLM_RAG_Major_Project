@@ -1,7 +1,7 @@
 """
 Phase 4: Automatic Stock Replenishment & Optimization (Task 144.4)
 
-This script turns demand predictions into clear business actions:
+turns demand predictions into clear business actions:
 1. Calculates Safety Stock (extra buffer based on product movement speed).
 2. Calculates Reorder Point (demand during supplier delivery + safety stock).
 3. Flags products as:
