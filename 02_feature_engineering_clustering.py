@@ -1,13 +1,9 @@
 """
 Phase 2: Feature Engineering & Product Clustering (Tasks 144.2 & 144.3c)
 
-This script:
-1. Creates 5 easy-to-understand inventory features from the raw data.
-2. Uses K-Means clustering to group products into:
-   - Fast-Moving
-   - Medium-Moving
-   - Slow-Moving
-3. Saves the enriched dataset to data/engineered_inventory.csv.
+Computes demand/inventory features and applies K-Means clustering to group
+products into Fast-Moving, Medium-Moving, and Slow-Moving segments.
+Saves the output to data/engineered_inventory.csv.
 """
 
 from pathlib import Path
@@ -20,23 +16,18 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """Add 5 practical inventory and demand features."""
     enriched = df.copy()
 
-    # 1. Average units sold per day over the last 30 days
     enriched["daily_avg_sales"] = (enriched["past_30d_sales"] / 30.0).round(2)
 
-    # 2. How many days the current stock will last at the current sales pace
     enriched["stock_cover_days"] = (
         enriched["current_stock"] / enriched["daily_avg_sales"].replace(0, 0.1)
     ).round(1)
 
-    # 3. Peak season indicator (summer + holiday months)
     enriched["is_peak_season"] = enriched["month"].isin([5, 6, 10, 11, 12]).astype(int)
 
-    # 4. Expected sales while waiting for a supplier delivery
     enriched["lead_time_demand"] = (
         enriched["daily_avg_sales"] * enriched["supplier_delivery_days"]
     ).round(1)
 
-    # 5. Ratio of current stock to monthly sales (>2.0 often means overstocked)
     enriched["stock_to_sales_ratio"] = (
         enriched["current_stock"] / enriched["past_30d_sales"].replace(0, 1)
     ).round(2)
@@ -54,7 +45,6 @@ def cluster_products(df: pd.DataFrame) -> pd.DataFrame:
     kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
     clustered["cluster_id"] = kmeans.fit_predict(scaled_inputs)
 
-    # Sort clusters by average sales so labels are always consistent and readable
     avg_sales_by_cluster = (
         clustered.groupby("cluster_id")["past_30d_sales"].mean().sort_values()
     )

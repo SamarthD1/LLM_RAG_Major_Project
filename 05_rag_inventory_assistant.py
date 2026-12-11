@@ -55,6 +55,7 @@ class InventoryRAGAssistant:
     """RAG assistant using TF-IDF retrieval + Groq LLM generation."""
 
     def __init__(self, df: pd.DataFrame, api_key: str | None = None) -> None:
+        """Index inventory records with TF-IDF and load Groq API settings."""
         load_env_file()
         self.df = df
         self.documents = build_knowledge_base(df)

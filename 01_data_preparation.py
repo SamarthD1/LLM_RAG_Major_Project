@@ -1,9 +1,8 @@
 """
-Phase 1: Sample Data Setup & Basic Inventory Exploration (Task 144.1)
+Phase 1: Data Preparation & Inventory Exploration (Task 144.1)
 
-This script creates a beginner-friendly sample dataset inspired by WarehouseIQ
-(25 distribution centres, multiple product categories, supplier delivery times,
-seasonal demand, and current stock levels) and saves it to data/warehouse_inventory.csv.
+Generates synthetic WarehouseIQ inventory data across 25 distribution centres
+and 5 product categories, and saves it to data/warehouse_inventory.csv.
 """
 
 from pathlib import Path
@@ -12,11 +11,10 @@ import pandas as pd
 
 
 def generate_warehouse_data(num_rows: int = 1200, seed: int = 42) -> pd.DataFrame:
-    """Generate a realistic, beginner-friendly inventory dataset."""
+    """Generate synthetic WarehouseIQ inventory and sales records."""
     rng = np.random.default_rng(seed)
 
     categories = ["Electronics", "Groceries", "Apparel", "Home_Goods", "Health_Care"]
-    # Base demand differs by category so models have real patterns to learn
     category_base_demand = {
         "Electronics": 45,
         "Groceries": 95,
@@ -33,7 +31,6 @@ def generate_warehouse_data(num_rows: int = 1200, seed: int = 42) -> pd.DataFram
     unit_price = np.round(rng.uniform(5.0, 250.0, size=num_rows), 2)
     promotion_active = rng.choice([0, 1], size=num_rows, p=[0.75, 0.25])
 
-    # Seasonal multiplier: higher demand in Oct-Dec (months 10-12) and summer (5-6)
     seasonal_factor = np.where(
         np.isin(months, [10, 11, 12]),
         1.35,
@@ -46,7 +43,6 @@ def generate_warehouse_data(num_rows: int = 1200, seed: int = 42) -> pd.DataFram
         np.round(base * seasonal_factor + promotion_active * 20 + rng.normal(0, 10, size=num_rows)),
     ).astype(int)
 
-    # Next-period actual demand (what our ML models will try to predict)
     noise = rng.normal(0, 5, size=num_rows)
     actual_demand = np.maximum(
         1,
@@ -59,7 +55,6 @@ def generate_warehouse_data(num_rows: int = 1200, seed: int = 42) -> pd.DataFram
         ),
     ).astype(int)
 
-    # Simulate current stock: some products are overstocked, some are understocked
     stock_multiplier = rng.choice([0.4, 1.0, 2.8], size=num_rows, p=[0.25, 0.50, 0.25])
     current_stock = np.maximum(0, np.round(past_30d_sales * stock_multiplier)).astype(int)
 

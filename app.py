@@ -1,6 +1,5 @@
 """
-WarehouseIQ — Viva Presentation UI (Streamlit)
-Case Study No. 144 | LLMs, RAG & Agentic AI
+WarehouseIQ — Streamlit Dashboard (Case Study No. 144)
 
 Run with:
     streamlit run app.py
@@ -103,7 +102,7 @@ def inject_bright_styles() -> None:
 
 
 def main() -> None:
-    """Render the bright, structured Streamlit dashboard for the viva."""
+    """Render the Streamlit dashboard with KPIs, charts, and RAG chat."""
     st.set_page_config(
         page_title="WarehouseIQ — Case Study 144",
         page_icon="📦",
@@ -141,7 +140,6 @@ def main() -> None:
     if selected_cat != "All":
         filtered_df = filtered_df[filtered_df["category"] == selected_cat]
 
-    # Top KPI row
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total Products", len(filtered_df))
     col2.metric("Reorder Now", int((filtered_df["stock_status"] == "REORDER NOW").sum()))
@@ -162,7 +160,6 @@ def main() -> None:
         ]
     )
 
-    # --- TAB 1: Overview & Replenishment ---
     with tab1:
         left, right = st.columns([1, 2])
         with left:
@@ -194,7 +191,6 @@ def main() -> None:
                 ]
                 st.dataframe(display_df[cols], use_container_width=True, hide_index=True)
 
-    # --- TAB 2: Feature Engineering & K-Means Clustering ---
     with tab2:
         left, right = st.columns(2)
         with left:
@@ -228,7 +224,6 @@ def main() -> None:
             ]
             st.dataframe(filtered_df[feat_cols].head(25), use_container_width=True, hide_index=True)
 
-    # --- TAB 3: Forecasting & Model Comparison ---
     with tab3:
         left, right = st.columns([1, 1.4])
         with left:
@@ -268,13 +263,11 @@ def main() -> None:
                     hide_index=True,
                 )
 
-    # --- TAB 4: RAG Inventory Assistant ---
     with tab4:
         assistant = InventoryRAGAssistant(df)
         if "chat_history" not in st.session_state:
             st.session_state["chat_history"] = []
 
-        # Top control bar for the Assistant
         with st.container(border=True):
             h_left, h_mid, h_right = st.columns([2.5, 1, 0.8])
             with h_left:
@@ -310,7 +303,6 @@ def main() -> None:
                 if q_cols[idx].button(sample_q, use_container_width=True, key=f"qbtn_{idx}"):
                     clicked_prompt = sample_q
 
-        # Chat conversation area
         with st.container(border=True):
             if not st.session_state["chat_history"] and not clicked_prompt:
                 with st.chat_message("assistant"):
@@ -366,7 +358,6 @@ def main() -> None:
                     }
                 )
 
-            # Input bar always pinned at the bottom below all messages
             with st.form("rag_chat_form", clear_on_submit=True):
                 in_col, btn_col = st.columns([5, 1])
                 with in_col:

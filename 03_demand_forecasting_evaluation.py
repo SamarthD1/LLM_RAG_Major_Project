@@ -107,7 +107,6 @@ def main() -> None:
     print(results_df.to_string(index=False))
     print(f"\nBest Model Selected: {best_model_name}")
 
-    # Predict demand for all products using the winning model
     df["predicted_demand"] = best_pipeline.predict(X).round(0).astype(int)
     df.to_csv(output_path, index=False)
     print(f"Saved demand predictions to: {output_path}")
